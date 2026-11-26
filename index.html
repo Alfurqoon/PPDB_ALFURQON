@@ -1679,6 +1679,134 @@
         scroll-behavior: auto !important;
       }
     }
+    /* GALERI GEDUNG SEKOLAH */
+
+.building-gallery-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.building-gallery-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.building-gallery-button:hover img {
+  transform: scale(1.05);
+}
+
+.building-gallery-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 24px;
+  color: white;
+  text-align: left;
+  background: linear-gradient(
+    transparent 25%,
+    rgba(0, 40, 70, .85)
+  );
+}
+
+.building-gallery-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.building-gallery-subtitle {
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.building-gallery-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 35, 55, .85);
+  backdrop-filter: blur(8px);
+  overflow-y: auto;
+}
+
+.building-gallery-modal.active {
+  display: flex;
+}
+
+.building-gallery-content {
+  position: relative;
+  width: min(100%, 1000px);
+  padding: 30px;
+  border-radius: 24px;
+  background: white;
+}
+
+.building-gallery-content h2 {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+}
+
+.building-gallery-content p {
+  color: #647d8d;
+  margin-bottom: 24px;
+}
+
+.building-gallery-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #eaf7ff;
+  color: #075477;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.building-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.building-gallery-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+@media (max-width: 600px) {
+  .building-gallery-content {
+    padding: 20px;
+  }
+
+  .building-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .building-gallery-title {
+    font-size: 1.2rem;
+  }
+}
   </style>
 </head>
 
@@ -1942,12 +2070,60 @@
           <figcaption>Bermain sambil belajar</figcaption>
         </figure>
 
-        <figure class="gallery-item full has-image">
-          <img src="images/gedung.jpeg" alt="Gedung KB IT Al Furqon" loading="lazy">
-          <figcaption>Gedung sekolah</figcaption>
-        </figure>
-      </div>
+       <figure class="gallery-item full has-image">
+  <button class="building-gallery-button" id="openBuildingGallery"
+    type="button" aria-label="Buka galeri foto gedung sekolah">
+
+    <img src="images/gedung.jpeg"
+      alt="Gedung KB IT Al Furqon"
+      loading="lazy">
+
+    <span class="building-gallery-overlay">
+      <span class="building-gallery-title">Gedung Sekolah</span>
+      <span class="building-gallery-subtitle">Lihat 4 foto lainnya →</span>
+    </span>
+  </button>
+
+  <figcaption>Gedung Sekolah</figcaption>
+</figure>
     </section>
+
+    <!-- GALERI FOTO GEDUNG SEKOLAH -->
+<div class="building-gallery-modal" id="buildingGalleryModal"
+  aria-hidden="true">
+
+  <div class="building-gallery-content">
+
+    <button class="building-gallery-close" id="closeBuildingGallery"
+      type="button" aria-label="Tutup galeri">
+      &times;
+    </button>
+
+    <h2>Gedung Sekolah</h2>
+    <p>KB IT Al Furqon</p>
+
+    <div class="building-gallery-grid">
+
+  <img src="images/gedung.jpeg"
+    alt="Gedung KB IT Al Furqon"
+    loading="lazy">
+
+  <img src="images/gedung2.jpeg"
+    alt="Area wastafel sekolah"
+    loading="lazy">
+
+  <img src="images/gedung3.jpeg"
+    alt="Area wudhu sekolah"
+    loading="lazy">
+
+  <img src="images/gedung4.jpeg"
+    alt="Koridor sekolah"
+    loading="lazy">
+
+</div>
+
+  </div>
+</div>
 
     <!-- ================= INSTAGRAM ================= -->
     <section class="instagram-section">
@@ -2040,7 +2216,7 @@
             <div class="fee-row"><span>Seragam olahraga</span><b>Rp125.000</b></div>
             <div class="fee-row"><span>Kerudung 2 stel</span><b>Rp80.000</b></div>
             <div class="fee-row"><span>Uang paket sekolah</span><b>Rp750.000</b></div>
-            <div class="fee-row"><span>SPP / bulan</span><b>Rp150.000</b></div>
+            <div class="fee-row"><span>SPP / bulan</span><b>Rp160.000</b></div>
             <div class="fee-row"><span>Snack / bulan</span><b>Rp50.000</b></div>
           </article>
 
@@ -2050,14 +2226,14 @@
             <div class="fee-row"><span>Seragam olahraga</span><b>Rp125.000</b></div>
             <div class="fee-row"><span>Kerudung 3 stel</span><b>Rp120.000</b></div>
             <div class="fee-row"><span>Uang paket sekolah</span><b>Rp900.000</b></div>
-            <div class="fee-row"><span>SPP / bulan</span><b>Rp155.000</b></div>
+            <div class="fee-row"><span>SPP / bulan</span><b>Rp165.000</b></div>
             <div class="fee-row"><span>Snack / bulan</span><b>Rp60.000</b></div>
           </article>
         </div>
 
         <article class="panel note-card">
           <span class="panel-kicker">CATATAN</span>
-          <p>Uang paket sekolah digunakan untuk semua kegiatan dan perlengkapan sekolah selama 1 tahun:</p>
+          <p>Uang paket sekolah digunakan untuk semua kegiatan dan perlengkapan sekolah selama 1 tahun "Bisa dicicil selama 1 semester":</p>
 
           <h4>Perlengkapan sekolah</h4>
           <p>Buku paket mengaji "Ummi", buku paket membaca "Anak Islam Suka Membaca", buku paket pembelajaran, crayon,
@@ -2068,7 +2244,7 @@
             <li>Renang 1 bulan sekali</li>
             <li>Outing class</li>
           </ol><br>
-          <h5>"Bisa dicicil selama 1 semester"</h5>
+         
         </article>
       </div>
     </section>
@@ -2415,6 +2591,45 @@
       });
     })();
   </script>
+  <script>
+  const openBuildingGallery = document.getElementById(
+    "openBuildingGallery"
+  );
+
+  const closeBuildingGallery = document.getElementById(
+    "closeBuildingGallery"
+  );
+
+  const buildingGalleryModal = document.getElementById(
+    "buildingGalleryModal"
+  );
+
+  openBuildingGallery.addEventListener("click", () => {
+    buildingGalleryModal.classList.add("active");
+    buildingGalleryModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  });
+
+  function closeGallery() {
+    buildingGalleryModal.classList.remove("active");
+    buildingGalleryModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  closeBuildingGallery.addEventListener("click", closeGallery);
+
+  buildingGalleryModal.addEventListener("click", (event) => {
+    if (event.target === buildingGalleryModal) {
+      closeGallery();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeGallery();
+    }
+  });
+</script>
 </body>
 
 </html>
